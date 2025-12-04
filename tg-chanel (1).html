@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Присоединяйтесь к нашему Telegram-каналу</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            margin-bottom: 60px;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .highlight {
+            color: #FFD700;
+            font-weight: 600;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+            margin-bottom: 60px;
+            width: 100%;
+        }
+        
+        .telegram-preview {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .preview-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .telegram-icon {
+            font-size: 2.5rem;
+            color: #0088cc;
+            margin-right: 15px;
+        }
+        
+        .preview-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .preview-content {
+            text-align: left;
+        }
+        
+        .preview-message {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .preview-message:nth-child(2) {
+            margin-left: 30px;
+        }
+        
+        .message-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .message-time {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            text-align: right;
+            margin-top: 5px;
+        }
+        
+        .button-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .telegram-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #0088cc, #00a8e8);
+            color: white;
+            border: none;
+            border-radius: 70px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            padding: 25px 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.4);
+            width: 100%;
+            max-width: 500px;
+            text-decoration: none;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s infinite;
+        }
+        
+        .telegram-button:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 136, 204, 0.6);
+            background: linear-gradient(45deg, #00a8e8, #0088cc);
+        }
+        
+        .telegram-button:active {
+            transform: translateY(-5px);
+        }
+        
+        .button-icon {
+            font-size: 2.2rem;
+            margin-right: 15px;
+        }
+        
+        .button-text {
+            letter-spacing: 1px;
+        }
+        
+        .button-description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 450px;
+            line-height: 1.6;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            width: 100%;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            width: 220px;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+        
+        .feature-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .feature-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .footer {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            text-align: center;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 10px 30px rgba(0, 136, 204, 0.4); }
+            50% { box-shadow: 0 10px 40px rgba(0, 136, 204, 0.7); }
+            100% { box-shadow: 0 10px 30px rgba(0, 136, 204, 0.4); }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .content {
+                gap: 40px;
+            }
+            
+            .telegram-button {
+                font-size: 1.5rem;
+                padding: 20px 40px;
+            }
+            
+            .features {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .telegram-button {
+                font-size: 1.3rem;
+                padding: 18px 30px;
+            }
+            
+            .button-icon {
+                font-size: 1.8rem;
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Добро пожаловать в наш <span class="highlight">Telegram-канал</span></h1>
+            <p class="subtitle">Присоединяйтесь к нашему сообществу, чтобы быть в курсе последних новостей, эксклюзивных материалов и полезных обсуждений. Нажмите на кнопку ниже, чтобы перейти прямо в канал!</p>
+        </header>
+        
+        <div class="content">
+            <div class="telegram-preview">
+                <div class="preview-header">
+                    <i class="fab fa-telegram telegram-icon"></i>
+                    <div class="preview-title">Telegram Канал</div>
+                </div>
+                <div class="preview-content">
+                    <div class="preview-message">
+                        <div class="message-text">Добро пожаловать в наш канал! Здесь мы делимся полезной информацией и новостями.</div>
+                        <div class="message-time">10:00</div>
+                    </div>
+                    <div class="preview-message">
+                        <div class="message-text">Сегодня у нас новый интересный материал. Не пропустите!</div>
+                        <div class="message-time">11:30</div>
+                    </div>
+                    <div class="preview-message">
+                        <div class="message-text">Спасибо, что вы с нами! Нас уже более 1000 подписчиков!</div>
+                        <div class="message-time">12:45</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-section">
+                <a href="https://t.me/check8988" target="_blank" class="telegram-button">
+                    <i class="fab fa-telegram-plane button-icon"></i>
+                    <span class="button-text">ПЕРЕЙТИ В ТЕЛЕГРАММ КАНАЛ</span>
+                </a>
+                <p class="button-description">Нажмите на кнопку выше, чтобы мгновенно перейти в наш Telegram-канал и присоединиться к сообществу!</p>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-newspaper feature-icon"></i>
+                <h3 class="feature-title">Актуальные новости</h3>
+                <p class="feature-text">Будьте в курсе последних событий и важных обновлений</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-users feature-icon"></i>
+                <h3 class="feature-title">Активное сообщество</h3>
+                <p class="feature-text">Общайтесь с единомышленниками и делитесь мнениями</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-star feature-icon"></i>
+                <h3 class="feature-title">Эксклюзивный контент</h3>
+                <p class="feature-text">Получайте материалы, которых нет в других источниках</p>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>© 2023 Telegram Канал. Все права защищены. | Присоединяйтесь к нашему сообществу!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Добавляем эффект при наведении на кнопку
+        const telegramButton = document.querySelector('.telegram-button');
+        
+        telegramButton.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px)';
+        });
+        
+        telegramButton.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+        
+        // Добавляем анимацию для элементов при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const features = document.querySelectorAll('.feature');
+            features.forEach((feature, index) => {
+                feature.style.animation = `fadeIn 0.8s ease ${index * 0.2 + 0.5}s both`;
+            });
+        });
+    </script>
+</body>
+</html>
